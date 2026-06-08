@@ -1,0 +1,40 @@
+package org.example.ecommercespringite.domain;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+//import lombok.Setter;
+
+import java.util.List;
+
+
+    @Getter
+    @Setter
+    @NoArgsConstructor
+    @Entity
+    @Table(name = "categories")
+    public class Category {
+
+        @Id
+        @GeneratedValue(strategy = GenerationType.IDENTITY) //auto increment
+        private Integer id;
+
+        @Column(nullable = false,length = 67)
+        private String name;
+
+        private String description;
+        private String icon;
+
+        @Column(nullable = false)
+        private Boolean isDeleted;
+
+
+        @ManyToOne
+        private Category parentCategory;
+
+        @OneToMany(mappedBy = "category")
+        private List<Product> products;
+    }
+
+
